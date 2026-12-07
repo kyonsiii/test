@@ -12,7 +12,7 @@ const mask_result_op_visible_MyPokeLv70ft = 0b000000000000000000000100000000;
 const mask_result_op_visible_FullyEvolved = 0b000000000000000000000010000000;
 const mask_result_op_visible_minNum       = 0b000000000000000000000001111000;
 const mask_mypoke_op_food_ranking_skyBlue = 0b000000000000000000000000000100;
-//const mask_mypoke_op_listup_over_Lv60     = 0b000000000000000000000000000010;
+const mask_mypoke_op_genki_60             = 0b000000000000000000000000000010;
 const mask16_nodp_plan       = 0b0111100000000000;
 const mask16_no_plan         = 0b0000011111111111;    
 
@@ -107,7 +107,7 @@ class PokeReport{
         n += numToBit(document.getElementById("only_fully_evolved").checked, mask_result_op_visible_FullyEvolved);
         n += numToBit(document.getElementById("food_min").selectedIndex, mask_result_op_visible_minNum);
         n += numToBit(document.getElementById("option_mypoke_listup_backcolor").checked, mask_mypoke_op_food_ranking_skyBlue);
-        n += numToBit(0, 0b000000000000000000000000000010);  //option_mypoke_quick_minを廃止
+        n += numToBit(document.getElementById("option_mypoke_genki_adjust").checked, mask_mypoke_op_genki_60);  //option_mypoke_quick_minを廃止し、げんき補正オプションに変更
         setCookie("ropt", n.toString(32), 30);
     }
 
@@ -127,6 +127,7 @@ class PokeReport{
         document.getElementById("only_fully_evolved").checked = bitToNum(n, mask_result_op_visible_FullyEvolved);
         document.getElementById("food_min").selectedIndex = bitToNum(n, mask_result_op_visible_minNum);
         document.getElementById("option_mypoke_listup_backcolor").checked = bitToNum(n, mask_mypoke_op_food_ranking_skyBlue);
+        document.getElementById("option_mypoke_genki_adjust").checked = bitToNum(n, mask_mypoke_op_genki_60);
         //廃止
         //document.getElementById("option_mypoke_quick_min").checked = bitToNum(n, mask_mypoke_op_listup_over_Lv60);
         let sb_recipe_min = document.getElementById("option_ingredient_min_count");

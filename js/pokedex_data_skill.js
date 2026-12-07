@@ -42,6 +42,14 @@ const SKILL_DATA = {
                         energyGainFunc:  (poke, expectionDay, option1) => 0
                     }
                 })(),
+            "おてつだいカバーS"               : (() => {
+                const skillTable = [];
+                return {
+                        getMaxLv: () => 7,
+                        foodGainFunc  : undefined,
+                        energyGainFunc:  (poke, expectionDay, option1) => 0
+                    }
+                })(),
             "おてつだいブースト(でんき)"        : (() => {
                 const skillTable = [];
                 return {
