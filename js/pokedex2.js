@@ -1,5 +1,6 @@
 class Pokedex{
     static pokeMaxLv = 70;
+    static genkiAdjValue = 0.52;    //げんき60～79相当
     /*
     
     static recipeMaxLv = 70;
@@ -153,6 +154,15 @@ class Pokedex{
         const foodCount = food.nums[ABCIndex];
         return foodPow * foodCount;              
     }
+
+    
+    static getGenkiAdj(genki){
+        return (80 <= genki) ? 0.45
+              : (60 <= genki) ? 0.52
+               : (40 <= genki) ? 0.58
+                : (20 <= genki) ? 0.66 : 1.00;
+    }
+
 }
 
 
@@ -255,8 +265,9 @@ class Pokemon{
         const comb = new FoodCombination(this, lv, this.getOtetsudaiCountDay(lv, json.charAdjusts.speed, json.subAdjusts.speed), code, json.charAdjusts.food + json.subAdjusts.food);        
         const foodGainFunc = this.pokedex.skillList[this.skill].foodGainFunc;
         if (foodGainFunc != undefined){
-            const skillCount = (json.isVanilla) ? this.skillExpectionDay 
-                              : this.getSkillPopCountWithGuaranteed(lv, json.charAdjusts.speed, json.subAdjusts.speed, json.charAdjusts.skill, json.subAdjusts.skill);
+            //const skillCount = (json.isVanilla) ? this.skillExpectionDay 
+            //                  : this.getSkillPopCountWithGuaranteed(lv, json.charAdjusts.speed, json.subAdjusts.speed, json.charAdjusts.skill, json.subAdjusts.skill);
+            const skillCount = this.getSkillPopCountWithGuaranteed(lv, json.charAdjusts.speed, json.subAdjusts.speed, json.charAdjusts.skill, json.subAdjusts.skill);
             comb.skillLv = (skillLv != undefined) ? skillLv
                           : (json.isVanilla) ? this.skillLv
                            : json.skillLv;
@@ -291,7 +302,8 @@ class Pokemon{
         return left + this.indicatorChar.repeat(num);
     }
 
-    getOtetsudaiCountDay(lv, spdAdj = 0.0, subAdj = 0.0, genkiAdj = 0.52, foodCountMode = false){//speedAdjはプラスのほうが○
+    getOtetsudaiCountDay(lv, spdAdj = 0.0, subAdj = 0.0, genkiAdj = 0, foodCountMode = false){//speedAdjはプラスのほうが○
+        genkiAdj = (genkiAdj == 0) ? Pokedex.genkiAdjValue : genkiAdj;
         let lvAdj  = 1 - ((lv - 1) * 0.002);
         spdAdj = 1 - spdAdj;
         subAdj = 1 - subAdj;
@@ -330,8 +342,8 @@ class Pokemon{
         return (oteCount * skillPopRate + neverPopProb) / oteCount
     }
 
-    getSkillPopCountWithGuaranteed(lv, spdNatureAdj = 0.0, spdSubAdj = 0.0, skillNatureAdj = 0.0, skillSubAdj = 0.0, genkiAdj = 0.52){
-        const oteCount = this.getOtetsudaiCountDay(lv, spdNatureAdj, spdSubAdj, genkiAdj);
+    getSkillPopCountWithGuaranteed(lv, spdNatureAdj = 0.0, spdSubAdj = 0.0, skillNatureAdj = 0.0, skillSubAdj = 0.0){
+        const oteCount = this.getOtetsudaiCountDay(lv, spdNatureAdj, spdSubAdj);
         return oteCount * this.getGuaranteedSkillRateWithOtetsudaiCount(oteCount, skillNatureAdj, skillSubAdj);
     }
 }

@@ -6,16 +6,16 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!--バージョン置換用:\?v\d+(?=")-->
-        <link href="style.css?v202612071752" rel="stylesheet"/>
-        <script src="js/main.js?v202612071752"></script>
-        <script src="js/pokeReport.js?v202612071752"></script>
-        <script src="js/pokedex_data_poke.js?v202612071752"></script>
-        <script src="js/pokedex_data_poke_field.js?v202612071752"></script>
-        <script src="js/pokedex_data_skill.js?v202612071752"></script>
-        <script src="js/pokedex_data_etc.js?v202612071752"></script>
-        <script src="js/pokedex2.js?v202612071752"></script>
-        <script src="js/pokemonInfo.js?v202612071752"></script>
-        <script src="js/recipedb.js?v202612071752"></script>
+        <link href="style.css?v202612072031" rel="stylesheet"/>
+        <script src="js/main.js?v202612072031"></script>
+        <script src="js/pokeReport.js?v202612072031"></script>
+        <script src="js/pokedex_data_poke.js?v202612072031"></script>
+        <script src="js/pokedex_data_poke_field.js?v202612072031"></script>
+        <script src="js/pokedex_data_skill.js?v202612072031"></script>
+        <script src="js/pokedex_data_etc.js?v202612072031"></script>
+        <script src="js/pokedex2.js?v202612072031"></script>
+        <script src="js/pokemonInfo.js?v202612072031"></script>
+        <script src="js/recipedb.js?v202612072031"></script>
 
         <title>レポート(仮) v202608101510</title>
 
@@ -1184,8 +1184,11 @@
                 this.pokemons = pokedex.pokemons;
                 this.recipedb = new RecipeDB();
                 this.pokeReport = new PokeReport(this.pokedex, this.recipedb);
-                this.pokeReport.initialize();
 
+                this.pokeReport.setOptionsFromCookie(getCookie("ropt", ""));
+                console.log(Pokedex.genkiAdjValue);
+                this.pokeReport.initialize(document.getElementById("option_mypoke_genki_adjust").checked);
+                console.log(Pokedex.genkiAdjValue);
                 this.initializeLvBox();
                 this.setSubSkillSelectBoxes();
 
