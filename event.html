@@ -145,6 +145,7 @@
                 this.pokeEvent.addEntry("2026/12/07 04:00", "2026/12/14 04:00", true, GetPreset("連発！スキルウィーク"), "◆連発！スキルウィーク vol.4", "中ピックアップ: ガーディ(ヒスイのすがた) / ウインディ(ヒスイのすがた)", "【 小ピックアップ 】サンド / ニャース / コダック / ガーディ / ヤドン / コイル / イーブイ / ププリン / トゲピー / メリープ / ヤミカラス / ムウマ / ツボツボ / ヘラクロス / キモリ / ラルトス / ヤミラミ / プラスル / マイナン / ゴクリン / ソーナノ / ナエトル / ヒコザル / フワンテ / ウソハチ / リオル / イシズマイ / ワシボン / ルチャブル / デデンネ / オンバット / トゲデマル / ミミッキュ / エレズン / パモ");
                 this.pokeEvent.addEntry("2026/12/07 15:00", "2026/12/31 04:00", true, GetPreset(), "◆新ポケモン追加", "ガーディ(ひすい)/ウインディ(ひすい)（すやすや、いわタイプ）", "*▼出現フィールド", " ワカクサ本島/EX", " シアンの砂浜EX", " トープ洞窟", " ウノハナ雪原");
                 this.pokeEvent.addEntry("2026/12/08 04:00", "2026/12/11 04:00", true, GetPreset("ニュームーンデー2"), "◆第20回ニュームーンデー");
+                this.pokeEvent.addEntry("2026/12/21 04:00", "2026/12/28 04:00", true, GetPreset("ダブルゆめのかけらリサーチ"), "◆ホリデー2026：ダブルゆめのかけらリサーチ", "【12/24】【12/25】 ドリームギフト", "【12/25】 リサーチのゆめのかけら3倍", "カビゴンの好きなきのみが「チーゴのみ」「ランダム2種」に固定", "*▼こおりタイプ", " " + this.EventItems["food_plus_1"], " " + this.EventItems["main_skill_125percent"], " " + this.EventItems["main_skill_lv_plus3"], "*【大ピックアップ】"," タマザラシ(ホリデー) / トゲデマル / アルクジラ / ハルクジラ", "*【 中ピックアップ 】", " ピカチュウ(ホリデー) / イーブイ(ホリデー)", "*【 小ピックアップ 】", " ロコン(アローラのすがた) / キュウコン(アローラのすがた) / デリバード / タマザラシ / トドグラー / トドゼルガ / ユキカブリ / ユキノオー / グレイシア / パモ / パモット / パーモット");
                 
                 
                 
@@ -274,6 +275,8 @@
                 : "食材ゲットS、食材セレクトSの効果1.5倍",
                 main_skill_150percent_dream_shard_get
                 : "スキルで獲得するゆめのかけら1.5倍",
+                main_skill_200percent_dream_shard_get
+                : "スキルで獲得するゆめのかけら2倍",
                 main_skill_lv_plus1
                 : "メインスキルのレベル+1",
                 main_skill_lv_plus2
@@ -424,7 +427,7 @@
                         this.EventItems["pickup_other_sleep_type"],
                         this.EventItems["pickup_shiny"],
                         this.EventItems["sleep_yumenokakera_200_300percent"],
-                        this.EventItems["main_skill_150percent_dream_shard_get"],
+                        this.EventItems["main_skill_200percent_dream_shard_get"],
                     ]
                 },
 
