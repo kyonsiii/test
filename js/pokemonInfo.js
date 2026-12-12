@@ -39,6 +39,8 @@ const sub_num_yumeBonus     = 0b10000;
 const sub_num_researchBonus = 0b10001;
 const sub_num_ult           = 0b10010;
 
+
+
 class PokemonInfo{
     constructor(pokedex, src = undefined, initOtetsudaiInfo = false){
         this.pokedex = pokedex;
@@ -111,6 +113,7 @@ class PokemonInfo{
     initializeOtetsudaiInfo(){
         const poke = this.pokemon;
         const setInfo = (j, initLv, withoutNoBonus = true) => {
+            
             const rawData = {}
             const poke = this.pokemon;
             j.lv = initLv;
@@ -121,21 +124,27 @@ class PokemonInfo{
 
             this.berry = poke.berry;
             rawData.berryPower  = this.pokedex.getBerryPowerOf(this.berry, j.lv);
+            
             const berryPower = rawData.berryPower;
 
             rawData.otetsudaiCountDay = poke.getOtetsudaiCountDay(j.lv, j.charAdjusts.speed, j.subAdjusts.speed);
             rawData.otetsudaiCountFoodDay = rawData.otetsudaiCountDay * (poke.foodRate * (1 + j.charAdjusts.food + j.subAdjusts.food));
             rawData.otetsudaiCountBerryDay = rawData.otetsudaiCountDay - rawData.otetsudaiCountFoodDay;
-        
-            rawData.berryPowerDay               = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountBerryDay);
-            rawData.berryPowerDayBerryS         = Math.round(berryPower * poke.getBerryNum(true) * rawData.otetsudaiCountBerryDay);
-            rawData.berryPowerDayNoBerryS       = Math.round(berryPower * poke.getBerryNum(false) * rawData.otetsudaiCountBerryDay);            
-            rawData.berryPowerDayNoPicking      = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountDay);
+
             rawData.skillRateWithGuaranteed = poke.getGuaranteedSkillRateWithOtetsudaiCount(rawData.otetsudaiCountDay, j.charAdjusts.skill, j.subAdjusts.skill);
             rawData.skillPopDay             = rawData.otetsudaiCountDay * rawData.skillRateWithGuaranteed;
+           
+            rawData.berryPowerDay               = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountBerryDay);
+            rawData.berryPowerDayBerryS         = Math.round(berryPower * poke.getBerryNum(true) * rawData.otetsudaiCountBerryDay);
+            rawData.berryPowerDayNoBerryS       = Math.round(berryPower * poke.getBerryNum(false) * rawData.otetsudaiCountBerryDay); 
+            rawData.berryPowerDayNoPicking      = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountDay);
             
-            rawData.totalFoodPowerKari = this.pokemon.createFoodCombination(j).foods.reduce((accum, f) => (f.expection * this.pokedex.getFoodPowerKariFromName(f.name)) + accum, 0);
-            rawData.totalPowerKari = rawData.berryPowerDay + rawData.totalFoodPowerKari;
+            rawData.totalFoodPowerKari   = this.pokemon.createFoodCombination(j).foods.reduce((accum, f) => (f.expection * this.pokedex.getFoodPowerKariFromName(f.name)) + accum, 0);
+            const skill = this.pokedex.skillList[this.pokemon.skill];
+            rawData.totalSkillPowerKari  = skill.energyGainFunc(this.pokemon, rawData.skillPopDay, j.skillLv, Pokedex.fieldBonus)
+                                         + skill.berryGainFunc(poke, rawData.skillPopDay, j.skillLv, [this.pokedex.getBerryPowerOf(this.berry, j.lv, true), Pokedex.fieldBonus]);
+
+            rawData.totalPowerKari = rawData.berryPowerDay + rawData.totalFoodPowerKari + rawData.totalSkillPowerKari;
 
 
             j.rawResult = rawData;
@@ -143,6 +152,7 @@ class PokemonInfo{
 
         this.Lv60 = structuredClone(this.LvRaw);
         this.LvMax = structuredClone(this.LvRaw);
+        this.LvMax.skillLv = this.pokedex.skillList[poke.skill].getMaxLv();
         this.LvRawNoBonus = structuredClone(this.LvRaw);
 
         this.LvRawNoBonus.char = this.getCharacteristic(0, 0);       

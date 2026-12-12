@@ -24,8 +24,9 @@ class PokeReport{
         this.mypokeInfoList = [];
     }
 
-    initialize(genki60Mode = false){
+    initialize(genki60Mode = false, oteBonusValue = 0.0){
         Pokedex.genkiAdjValue = Pokedex.getGenkiAdj(genki60Mode ? 60 : 80);
+        Pokedex.oteBonusValue = oteBonusValue;
         this.pokedex.pokemons.forEach(p => p.setFoodCombinations());
         this.combinationsInitialized = true;
 

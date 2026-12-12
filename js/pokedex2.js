@@ -1,6 +1,9 @@
 class Pokedex{
     static pokeMaxLv = 70;
+    static recipeMaxLv = 70;
+    static fieldBonus  = 0.95;
     static genkiAdjValue = 0.52;    //げんき60～79相当
+    static oteBonusValue = 0;    //おてボ 重複判定しちゃうからあらゆるところを修正する必要あり 使う前に
     /*
     
     static recipeMaxLv = 70;
@@ -50,7 +53,7 @@ class Pokedex{
 
 
 
-        const makeGeneralCalc = (option) => (poke, expectionDay) => this.calcSkillGeneral(poke, expectionDay, option);
+        //const makeGeneralCalc = (option) => (poke, expectionDay) => this.calcSkillGeneral(poke, expectionDay, option);
     }
 
 
@@ -135,10 +138,10 @@ class Pokedex{
         return -1;
     }
 
-    getBerryPowerOf(berryName, lv){
+    getBerryPowerOf(berryName, lv, ignoreBonus = false){
         let powerBase = this.getBerryPowerBaseOf(berryName);
         if (powerBase == -1) return -1;
-        return Math.max(powerBase + (lv - 1), powerBase * Math.pow(1.025, lv - 1));
+        return Math.max(powerBase + (lv - 1), powerBase * Math.pow(1.025, lv - 1)) * (1 + (ignoreBonus ? 0 : Pokedex.fieldBonus));
     }
 
 
@@ -214,6 +217,12 @@ class Pokemon{
         const func = this.pokedex.skillList[this.skill];
         if (func == undefined) return false;
         return (func.foodGainFunc == undefined) ? false : true;
+    }
+
+    skillIsBerryGainer(){
+        const func = this.pokedex.skillList[this.skill];
+        if (func == undefined) return false;
+        return (func.berryGainFunc == undefined) ? false : true;
     }
 
     skillLvIsMax(num){
@@ -306,7 +315,7 @@ class Pokemon{
         genkiAdj = (genkiAdj == 0) ? Pokedex.genkiAdjValue : genkiAdj;
         let lvAdj  = 1 - ((lv - 1) * 0.002);
         spdAdj = 1 - spdAdj;
-        subAdj = 1 - subAdj;
+        subAdj = 1 - (subAdj + Pokedex.oteBonusValue);
         subAdj = (subAdj < 0.65) ? 0.65 : subAdj;
 
         let adjSec = this.sec * lvAdj * spdAdj * subAdj * genkiAdj;
