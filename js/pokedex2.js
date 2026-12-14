@@ -311,6 +311,7 @@ class Pokemon{
         return left + this.indicatorChar.repeat(num);
     }
 
+   
     getOtetsudaiCountDay(lv, spdAdj = 0.0, subAdj = 0.0, genkiAdj = 0, foodCountMode = false){//speedAdjはプラスのほうが○
         genkiAdj = (genkiAdj == 0) ? Pokedex.genkiAdjValue : genkiAdj;
         let lvAdj  = 1 - ((lv - 1) * 0.002);

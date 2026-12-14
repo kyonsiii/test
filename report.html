@@ -6,16 +6,16 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!--バージョン置換用:\?v\d+(?=")-->
-        <link href="style.css?v202612072031" rel="stylesheet"/>
-        <script src="js/main.js?v202612072031"></script>
-        <script src="js/pokeReport.js?v202612072031"></script>
-        <script src="js/pokedex_data_poke.js?v202612072031"></script>
-        <script src="js/pokedex_data_poke_field.js?v202612072031"></script>
-        <script src="js/pokedex_data_skill.js?v202612072031"></script>
-        <script src="js/pokedex_data_etc.js?v202612072031"></script>
-        <script src="js/pokedex2.js?v202612072031"></script>
-        <script src="js/pokemonInfo.js?v202612072031"></script>
-        <script src="js/recipedb.js?v202612072031"></script>
+        <link href="style.css?v202612142023" rel="stylesheet"/>
+        <script src="js/main.js?v202612142023"></script>
+        <script src="js/pokeReport.js?v202612142023"></script>
+        <script src="js/pokedex_data_poke.js?v202612142023"></script>
+        <script src="js/pokedex_data_poke_field.js?v202612142023"></script>
+        <script src="js/pokedex_data_skill.js?v202612142023"></script>
+        <script src="js/pokedex_data_etc.js?v202612142023"></script>
+        <script src="js/pokedex2.js?v202612142023"></script>
+        <script src="js/pokemonInfo.js?v202612142023"></script>
+        <script src="js/recipedb.js?v202612142023"></script>
 
         <title>レポート(仮) v202608101510</title>
 
@@ -143,15 +143,16 @@
 
         <div id="input_filter_option">
             <div class="select_button_area">
-                <input type="checkbox" id="option_poke_30" checked><label for="option_poke_30">Lv30を表示</label>
-                <input type="checkbox" id="option_poke_60" checked><label for="option_poke_60">Lv60を表示</label>
+                <input type="checkbox" id="option_poke_30" checked><label for="option_poke_30">Lv30標準</label>
+                <input type="checkbox" id="option_poke_60" checked><label for="option_poke_60">Lv60標準</label>
             </div>
 
             <div class="select_button_area">
                 <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_mypoke_visible" checked><label for="option_mypoke_visible">Myポケ表示</label>
-                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_30" checked><label for="option_potential_30">Lv30予定</label>
-                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_60" checked><label for="option_potential_60">Lv60予定</label>
-                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_70"><label for="option_potential_70">Lv70予定</label>
+                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_30"><label for="option_potential_30">[30]</label>
+                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_50"><label for="option_potential_50">[50]</label>
+                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_60"><label for="option_potential_60">[60]</label>
+                <input type="checkbox" onclick="clickMyPokeVisible(this);" id="option_potential_70"><label for="option_potential_70">[70]</label>
             </div>
 
             <div class="select_button_area">
@@ -686,13 +687,15 @@
             function clickMyPokeVisible(el){
                 let opVisible = document.getElementById("option_mypoke_visible");
                 let op30 = document.getElementById("option_potential_30");
+                let op50 = document.getElementById("option_potential_50");
                 let op60 = document.getElementById("option_potential_60");
                 let op70 = document.getElementById("option_potential_70");
 
                 if ((el == opVisible) && !opVisible.checked){
                     op30.checked = false;
+                    op50.checked = false;
                     op60.checked = false;
-                    op70.checked = false
+                    op70.checked = false;
                 }
                 else if (!opVisible.checked && el.checked){
                     opVisible.checked = true;
@@ -932,6 +935,7 @@
                     food,
                     min,
                     !ignorePotentialChecks && document.getElementById("option_potential_30").checked,
+                    !ignorePotentialChecks && document.getElementById("option_potential_50").checked,
                     !ignorePotentialChecks && document.getElementById("option_potential_60").checked,
                     !ignorePotentialChecks && document.getElementById("option_potential_70").checked
                 );
