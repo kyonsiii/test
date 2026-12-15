@@ -127,9 +127,9 @@ class PokemonInfo{
             
             const berryPower = rawData.berryPower;
 
-            rawData.otetsudaiCountDay = poke.getOtetsudaiCountDay(j.lv, j.charAdjusts.speed, j.subAdjusts.speed);
-            rawData.otetsudaiCountFoodDay = rawData.otetsudaiCountDay * (poke.foodRate * (1 + j.charAdjusts.food + j.subAdjusts.food));
-            rawData.otetsudaiCountBerryDay = rawData.otetsudaiCountDay - rawData.otetsudaiCountFoodDay;
+            rawData.otetsudaiCountDay       = poke.getOtetsudaiCountDay(j.lv, j.charAdjusts.speed, j.subAdjusts.speed);
+            rawData.otetsudaiCountFoodDay   = rawData.otetsudaiCountDay * (poke.foodRate * (1 + j.charAdjusts.food + j.subAdjusts.food));
+            rawData.otetsudaiCountBerryDay  = rawData.otetsudaiCountDay - rawData.otetsudaiCountFoodDay;
 
             rawData.skillRateWithGuaranteed = poke.getGuaranteedSkillRateWithOtetsudaiCount(rawData.otetsudaiCountDay, j.charAdjusts.skill, j.subAdjusts.skill);
             rawData.skillPopDay             = rawData.otetsudaiCountDay * rawData.skillRateWithGuaranteed;
@@ -137,14 +137,20 @@ class PokemonInfo{
             rawData.berryPowerDay               = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountBerryDay);
             rawData.berryPowerDayBerryS         = Math.round(berryPower * poke.getBerryNum(true) * rawData.otetsudaiCountBerryDay);
             rawData.berryPowerDayNoBerryS       = Math.round(berryPower * poke.getBerryNum(false) * rawData.otetsudaiCountBerryDay); 
-            rawData.berryPowerDayNoPicking      = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountDay);
-            
+            rawData.berryPowerDayNoPicking      = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountDay);            
             rawData.totalFoodPowerKari   = this.pokemon.createFoodCombination(j).foods.reduce((accum, f) => (f.expection * this.pokedex.getFoodPowerKariFromName(f.name)) + accum, 0);
-            const skill = this.pokedex.skillList[this.pokemon.skill];
+
+            const skill = this.pokedex.skillList[this.pokemon.skill];            
             rawData.totalSkillPowerKari  = skill.energyGainFunc(this.pokemon, rawData.skillPopDay, j.skillLv, Pokedex.fieldBonus)
                                          + skill.berryGainFunc(poke, rawData.skillPopDay, j.skillLv, [this.pokedex.getBerryPowerOf(this.berry, j.lv, true), Pokedex.fieldBonus]);
+            rawData.oteboEnergy    = (j.subOteBonus ? (Pokedex.oteBonusEnergy * (1 + Pokedex.fieldBonus)) : 0);
+            rawData.totalPowerKari = Math.round(rawData.berryPowerDay + rawData.totalFoodPowerKari + rawData.totalSkillPowerKari + rawData.oteboEnergy);
 
-            rawData.totalPowerKari = rawData.berryPowerDay + rawData.totalFoodPowerKari + rawData.totalSkillPowerKari;
+
+            //おてボ寄与分の計算意味不明なので適当 とりあえず合計パワーから5.2%分を引いておく
+            
+
+            
 
 
             j.rawResult = rawData;

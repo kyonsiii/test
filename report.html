@@ -365,7 +365,7 @@
             
                 <div class="select_button_area">
                     <input type="checkbox" id="option_mypoke_listup_backcolor" checked><label for="option_mypoke_listup_backcolor">水色/黄色だけTOP3に表示</label>
-                    <input type="checkbox" id="option_mypoke_genki_adjust" checked><label for="option_mypoke_genki_adjust">元気60%～79%で計算(作成中)</label>
+                    <input type="checkbox" id="option_mypoke_genki_adjust" checked><label for="option_mypoke_genki_adjust">元気60%～79%で計算</label>
                 </div>
 
                 
@@ -839,8 +839,8 @@
                                          + info.skillPopDayDiff + ((j.lv < Pokedex.pokeMaxLv) ? "<br> → " + info.LvMax.rawResult.totalSkillPowerKari.toFixed(0) + "(" + info.LvMax.rawResult.skillPopDay.toFixed(2) + "回)(Lv" + info.LvMax.lv + ")" : "");
 
                     const totalCell = tr.insertCell();
-                    const total =  (result.berryPowerDay + result.totalFoodPowerKari + result.totalSkillPowerKari).toFixed(0) + 
-                                    ((j.lv < Pokedex.pokeMaxLv) ? "<br> → " + (info.LvMax.rawResult.berryPowerDay + info.LvMax.rawResult.totalFoodPowerKari + info.LvMax.rawResult.totalSkillPowerKari).toFixed(0) + "(Lv" + info.LvMax.lv + ")" : "");
+                    const total =  (result.oteboEnergy != 0 ? "*" : "") + result.totalPowerKari + 
+                                    ((j.lv < Pokedex.pokeMaxLv) ? "<br> → " + (info.LvMax.rawResult.oteboEnergy != 0 ? "*" : "") + info.LvMax.rawResult.totalPowerKari + "(Lv" + info.LvMax.lv + ")" : "");
 ;
                     //console.log(j);
                     totalCell.innerHTML = total;
