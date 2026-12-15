@@ -1,11 +1,11 @@
 //━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 //スキルのデータ
 //━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-const SKILL_ENERGY_COOK_CHANCE_1 = 4371; //170000エナジーの料理を+70%にしたときの期待値を70で割る
-const SKILL_ENERGY_COOK_EXPAND_1 = 200;        //鍋拡張1個あたりFB込み (適当)
-const SKILL_ENERGY_HEAL_1        = 200;
+const SKILL_ENERGY_COOK_CHANCE_1 = 900; //FB抜き最上位レシピを100,000(最上位90,000と詰め込み食材)、+0%時、10%大成功するとして、(162,000 - 99,000) / 70 = 900
+const SKILL_ENERGY_COOK_EXPAND_1 = 120; //鍋拡張1個あたりFB抜き (適当)
+const SKILL_ENERGY_HEAL_1        = 120; //適当
 const SKILL_ENERGY_OTHER_BERRY_1 = 154; //キーのみ（平均的）のLv70
-const SKILL_ENERGY_SUPPORT_1     = 680; //日給34万(スキルを除くエナジー10万3体、2万2体を想定)でおてつだい回数計500回の時で想定
+const SKILL_ENERGY_SUPPORT_1     = 587; //FB抜きで日給30万(ジュペッタ(きのみS スピM 好物: 68,300)を4体で273,200、もう1体を20,000、おてつだい回数計500回の時で想定
 
 //未実装: カバー(スキル再抽選)
 const SKILL_FUNC_ENEGRY_GET = (table, poke, expectionDay, skillLv, option1) => {
@@ -32,37 +32,22 @@ const SKILL_FUNC_BERRYBURST = (table1, table2, poke, expectionDay, skillLv, opti
 
     const selfPow  = option1[0] * table1[index];
     const otherPow = SKILL_ENERGY_OTHER_BERRY_1 * table2[index] * 4;    //自分以外のメンバー4人
-    /*console.log(poke.name);
-    console.log({
-        index: index,
-        table1: table1,
-        table2: table2,
-        skillLv: skillLv,
-        option1: option1,
-        poke: poke,
-        expectionDay: expectionDay,
-        SKILL_ENERGY_OTHER_BERRY_1: SKILL_ENERGY_OTHER_BERRY_1,
-        selfPow:selfPow,
-        otherPow: otherPow,
-        result: (selfPow + otherPow) * expectionDay * (1 + option1[1])
-    });*/
-    
     return (selfPow + otherPow) * expectionDay * (1 + option1[1]);
 }
 
 const SKILL_FUNC_ENEGRY_COOKCHANCE = (table, poke, expectionDay, skillLv, option1) => {
     const index = SKILL_FUNC_GET_INDEX(table, skillLv);
-    return SKILL_ENERGY_COOK_CHANCE_1 * table[index] * expectionDay;
+    return SKILL_ENERGY_COOK_CHANCE_1 * table[index] * expectionDay * (1 + option1);
 }
 
 const SKILL_FUNC_ENEGRY_COOKEXPAND = (table, poke, expectionDay, skillLv, option1) => {
     const index = SKILL_FUNC_GET_INDEX(table, skillLv);
-    return SKILL_ENERGY_COOK_EXPAND_1 * table[index] * expectionDay;
+    return SKILL_ENERGY_COOK_EXPAND_1 * table[index] * expectionDay * (1 + option1);
 }
 
 const SKILL_FUNC_ENEGRY_HEAL = (table, poke, expectionDay, skillLv, option1) => {
     const index = SKILL_FUNC_GET_INDEX(table, skillLv);
-    return SKILL_ENERGY_HEAL_1 * table[index] * expectionDay;
+    return SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);
 }
 const SKILL_FUNC_ENEGRY_SKILLCOPY = (table, poke, expectionDay, skillLv, option1) => {
     const chancePow = 0.5  * SKILL_FUNC_ENEGRY_COOKCHANCE(SKILL_DATA["料理チャンスS"].skillTable, poke, expectionDay, skillLv, option1);
