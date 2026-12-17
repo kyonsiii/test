@@ -147,9 +147,9 @@
                 this.pokeEvent.addEntry("2026/12/08 04:00", "2026/12/11 04:00", true, GetPreset("ニュームーンデー2"), "◆第20回ニュームーンデー");
                 this.pokeEvent.addEntry("2026/12/21 04:00", "2026/12/28 04:00", true, GetPreset("ダブルゆめのかけらリサーチ"), "◆ホリデー2026：ダブルゆめのかけらリサーチ", "【12/24】【12/25】 ドリームギフト", "【12/25】 リサーチのゆめのかけら3倍", "カビゴンの好きなきのみが「チーゴのみ」「ランダム2種」に固定", "*▼こおりタイプ", " " + this.EventItems["food_plus_1"], " " + this.EventItems["main_skill_125percent"], " " + this.EventItems["main_skill_lv_plus3"], "*【大ピックアップ】"," リオル(ホリデー) / ユキハミ / モスノウ", "*【 中ピックアップ 】", " ピカチュウ(ホリデー) / イーブイ(ホリデー) / タマザラシ(ホリデー)", "*【 小ピックアップ 】", " ロコン(アローラのすがた) / キュウコン(アローラのすがた) / タマザラシ / トドグラー / トドゼルガ / ユキカブリ / ユキノオー / グレイシア / トゲデマル / アルクジラ / ハルクジラ");
                 this.pokeEvent.addEntry("2026/12/23 04:00", "2026/12/26 04:00",  true, GetPreset("グッドスリープデー2"), "◆グッドスリープデーVol.42");
-                
-                
-                
+               
+                this.pokeEvent.addEntry("2026/12/28 04:00", "2027/01/04 04:00",false, GetPreset("ニューイヤー2"), "◆ニューイヤー2027 前半", this.EventItems["main_skill_125percent"], this.EventItems["main_skill_lv_plus1"], this.EventItems["sleep_candy_150percent"], "*◆1/1", " ・" + this.EventItems["sleep_power_300percent"], " ・" + this.EventItems["sleep_exp_bonus_200percent"], "*◆1/2～1/3", " ・" + this.EventItems["sleep_power_150percent"], " ・" + this.EventItems["sleep_exp_bonus_150percent"], "*【小ピックアップ】", " サンド / サンドパン / ツボツボ / ナエトル / ハヤシガメ / ドダイトス / ヒコザル / モウカザル / ゴウカザル / ポッチャマ / ポッタイシ / エンペルト / チゴラス / ガチゴラス / オンバット / オンバーン / アブリー / アブリボン / ジジーロン");
+                this.pokeEvent.addEntry("2027/01/04 04:00", "2027/01/11 04:00", true, GetPreset("ニューイヤー2"), "◆ニューイヤー2027 後半", this.EventItems["cooking_power_125percent"], this.EventItems["sleep_yumenokakera_150percent"], this.EventItems["uu_robo"], "*【小ピックアップ】", " ガーディ(ヒスイのすがた) / ウインディ(ヒスイのすがた) / ムウマ / ナエトル / ハヤシガメ / ドダイトス / ヒコザル / モウカザル / ゴウカザル / ポッチャマ / ポッタイシ / エンペルト / ムウマージ / モンメン / エルフーン / タマゲタケ / モロバレル / ルチャブル / カヌチャン / ナカヌチャン / デカヌチャン");
                 
                 
                 
@@ -214,22 +214,32 @@
                 miracle_snap
                 : "ミラクルスナップを撮影できる(1日1回)",
                 /*睡眠リサーチ関係*/
-                sleep_exp_bonus_150percent
-                : "睡眠EXP1.5倍",
                 sleep_exp_bonus_125percent
                 : "睡眠EXP1.25倍",
+                sleep_exp_bonus_150percent
+                : "睡眠EXP1.5倍",
+                sleep_exp_bonus_200percent
+                : "睡眠EXP2倍",
+                sleep_exp_bonus_300percent
+                : "睡眠EXP3倍",
                 sleep_research_exp_bonus_125percent
                 : "リサーチEXP1.25倍",
                 sleep_research_exp_bonus_150percent
                 : "リサーチEXP1.5倍",
+                sleep_research_exp_bonus_200percent
+                : "リサーチEXP2倍",
                 sleep_candy_125percent
                 : "アメ獲得量1.25倍(1回目のみ)",
                 sleep_candy_150percent
                 : "アメ獲得量1.5倍(1回目のみ)",
+                sleep_candy_200percent
+                : "アメ獲得量2倍(1回目のみ)",
                 sleep_yumenokakera_1000
                 : "リサーチのゆめのかけら+1000",
                 sleep_yumenokakera_150percent
                 : "リサーチのゆめのかけら1.5倍",
+                sleep_yumenokakera_200percent
+                : "リサーチのゆめのかけら2倍",
                 sleep_yumenokakera_200_300percent
                 : "リサーチのゆめのかけら2倍(最終日3倍)",
                 sleep_get_chance
@@ -238,8 +248,10 @@
                 : "おやつで満腹になりにくい",
                 sleep_power_150percent
                 : "ねむけパワー1.5倍",
-
-
+                sleep_power_200percent
+                : "ねむけパワー2倍",
+                sleep_power_300percent
+                : "ねむけパワ1ー3倍",
                 /*料理関係*/
                 fix_recipe_curry
                 : "カレー・シチューで固定",
@@ -500,7 +512,14 @@
 
                 "ニューイヤー": {
                     items: [
-                        this.EventItems["candy_boost"],
+                        this.EventItems["uu_robo"],
+                        this.EventItems["pickup_other_sleep_type"],
+                        this.EventItems["exchange_shop"],
+                        this.EventItems["exchange_item"]
+                    ]
+                },
+                "ニューイヤー2": {
+                    items: [
                         this.EventItems["pickup_other_sleep_type"],
                         this.EventItems["exchange_shop"],
                         this.EventItems["exchange_item"]
