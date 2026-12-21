@@ -46,6 +46,26 @@ const SKILL_FUNC_ENEGRY_COOKEXPAND = (table, poke, expectionDay, skillLv, option
 }
 
 const SKILL_FUNC_ENEGRY_HEAL = (table, poke, expectionDay, skillLv, option1) => {
+    const index = SKILL_FUNC_GET_INDEX(table, skillLv);    
+    const ownHealMax = 92;     //96あれば16時間分を賄える
+
+    if (["げんきチャージS"].includes(poke.skill)){        
+        const value = SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);
+        const valueMax = SKILL_ENERGY_HEAL_1 * ownHealMax * (1 + option1);
+
+        return (value < valueMax) ? value : valueMax;
+    }
+    else if (["つきのひかり"].includes(poke.skill)){
+        //大成功:45% 大成功時、メンバーを約半分回復  (0.225分は評価すべき)
+        const value = SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);                    
+        const valueMax = SKILL_ENERGY_HEAL_1 * ownHealMax * (1 + option1);
+        const memberValeu = value * 0.225;
+        return ((value < valueMax) ? value : valueMax)+ memberValeu;
+    }
+    return SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);
+}
+
+const SKILL_FUNC_ENEGRY_HEAL_CHARGE = (table, poke, expectionDay, skillLv, option1) => {
     const index = SKILL_FUNC_GET_INDEX(table, skillLv);
     return SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);
 }
@@ -429,10 +449,11 @@ const SKILL_DATA = {
                 })(), 
             "げんきチャージS"                   : (() => {
                 const skillTable = [12, 16.2, 21.2, 26.6, 33.6, 43.4];
+
                 return {
                         skillTable: skillTable,
                         getMaxLv: () => skillTable.length,
-                        foodGainFunc  : undefined,
+                        foodGainFunc  : undefined,                        
                         energyGainFunc: (poke, expectionDay, skillLv = 1, option1 = 0) => SKILL_FUNC_ENEGRY_HEAL(skillTable, poke, expectionDay, skillLv, option1),
                         berryGainFunc: (poke, expectionDay, skillLv = 1, option1 = 0) => 0
                     }
