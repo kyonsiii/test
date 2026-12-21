@@ -184,6 +184,7 @@ const POKE_DATA_RAW = [
 {no:440,name:"ピンプク",sleepType:"ぐっすり",specialty:"食材",berry:"キーのみ",food1:"とくせんエッグ",food1Num:[2,5,7],food2:"ほっこりポテト",food2Num:[0,4,7],food3:"あまいミツ",food3Num:[0,0,8],skill:"げんきオールS",fp:5,sec:4500,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.21,foodOtetsudaiCountDay:9,skillRate:0.013,skillExpectionDay:0.65,berryEnergy:28,berrySEnergyLvMaxDay:9203,foodEnergyLvMaxDay:18890,rankOfBerry:1,rankOfFood:4,rankOfSkill:1},
 {no:442,name:"ミカルゲ",sleepType:"うとうと",specialty:"食材",berry:"ウイのみ",food1:"あじわいキノコ",food1Num:[2,5,7],food2:"ずっしりカボチャ",food2Num:[0,3,5],food3:"ふといながねぎ",food3Num:[0,0,6],skill:"おてつだいサポートS",fp:16,sec:3500,fullyEvolved:true,skillLv:1,expType:600,foodRate:0.198,foodOtetsudaiCountDay:10.9,skillRate:0.036,skillExpectionDay:1.74,berryEnergy:31,berrySEnergyLvMaxDay:13299,foodEnergyLvMaxDay:30314,rankOfBerry:4,rankOfFood:9,rankOfSkill:4},
 {no:447,name:"リオル",sleepType:"ぐっすり",specialty:"スキル",berry:"クラボのみ",food1:"ピュアなオイル",food1Num:[1,2,4],food2:"ほっこりポテト",food2Num:[0,2,4],food3:"とくせんエッグ",food3Num:[0,0,4],skill:"ゆめのかけらゲットS",fp:5,sec:4200,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.126,foodOtetsudaiCountDay:5.8,skillRate:0.038,skillExpectionDay:1.81,berryEnergy:27,berrySEnergyLvMaxDay:10519,foodEnergyLvMaxDay:6072,rankOfBerry:1,rankOfFood:1,rankOfSkill:4},
+{no:447.1,name:"リオル(ホリデー)",sleepType:"ぐっすり",specialty:"スキル",berry:"クラボのみ",food1:"ひとくちナッツ",food1Num:[1,2,4],food2:"ほっこりポテト",food2Num:[0,2,3],food3:"とくせんエッグ",food3Num:[0,0,4],skill:"おてつだいカバーS",fp:5,sec:2900,fullyEvolved:true,skillLv:1,expType:600,foodRate:0.258,foodOtetsudaiCountDay:17.1,skillRate:0.045,skillExpectionDay:2.7,berryEnergy:27,berrySEnergyLvMaxDay:12934,foodEnergyLvMaxDay:14862,rankOfBerry:3,rankOfFood:2,rankOfSkill:6},
 {no:448,name:"ルカリオ",sleepType:"ぐっすり",specialty:"スキル",berry:"クラボのみ",food1:"ピュアなオイル",food1Num:[1,2,4],food2:"ほっこりポテト",food2Num:[0,2,4],food3:"とくせんエッグ",food3Num:[0,0,4],skill:"はどうだん(ゆめのかけらゲットS)",fp:20,sec:2600,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.15,foodOtetsudaiCountDay:11.1,skillRate:0.051,skillExpectionDay:3.32,berryEnergy:27,berrySEnergyLvMaxDay:16526,foodEnergyLvMaxDay:11676,rankOfBerry:6,rankOfFood:1,rankOfSkill:8},
 {no:453,name:"グレッグル",sleepType:"うとうと",specialty:"食材",berry:"カゴのみ",food1:"ピュアなオイル",food1Num:[2,5,7],food2:"マメミート",food2Num:[0,5,8],food3:"",food3Num:[],skill:"エナジーチャージS",fp:5,sec:5600,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.228,foodOtetsudaiCountDay:7.8,skillRate:0.042,skillExpectionDay:1.26,berryEnergy:32,berrySEnergyLvMaxDay:8259,foodEnergyLvMaxDay:16480,rankOfBerry:1,rankOfFood:3,rankOfSkill:3},
 {no:454,name:"ドクロッグ",sleepType:"うとうと",specialty:"食材",berry:"カゴのみ",food1:"ピュアなオイル",food1Num:[2,5,7],food2:"マメミート",food2Num:[0,5,8],food3:"",food3Num:[],skill:"エナジーチャージS",fp:12,sec:3400,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.229,foodOtetsudaiCountDay:13,skillRate:0.043,skillExpectionDay:2.12,berryEnergy:32,berrySEnergyLvMaxDay:13586,foodEnergyLvMaxDay:27263,rankOfBerry:4,rankOfFood:8,rankOfSkill:5},
@@ -237,6 +238,8 @@ const POKE_DATA_RAW = [
 {no:848,name:"エレズン",sleepType:"ぐっすり",specialty:"スキル",berry:"カゴのみ",food1:"モーモーミルク",food1Num:[1,2,4],food2:"とくせんリンゴ",food2Num:[0,2,4],food3:"ふといながねぎ",food3Num:[0,0,2],skill:"食材ゲットS",fp:5,sec:5600,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.209,foodOtetsudaiCountDay:7.2,skillRate:0.048,skillExpectionDay:1.75,berryEnergy:32,berrySEnergyLvMaxDay:8463,foodEnergyLvMaxDay:5875,rankOfBerry:1,rankOfFood:1,rankOfSkill:4},
 {no:849.1,name:"ストリンダー(ハイ)",sleepType:"うとうと",specialty:"スキル",berry:"カゴのみ",food1:"モーモーミルク",food1Num:[1,2,4],food2:"とくせんリンゴ",food2Num:[0,2,4],food3:"ふといながねぎ",food3Num:[0,0,2],skill:"プラス(食材ゲットS)",fp:20,sec:3100,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.239,foodOtetsudaiCountDay:14.9,skillRate:0.064,skillExpectionDay:3.48,berryEnergy:32,berrySEnergyLvMaxDay:14707,foodEnergyLvMaxDay:12136,rankOfBerry:5,rankOfFood:1,rankOfSkill:9},
 {no:849.2,name:"ストリンダー(ロー)",sleepType:"うとうと",specialty:"スキル",berry:"カゴのみ",food1:"モーモーミルク",food1Num:[1,2,4],food2:"とくせんリンゴ",food2Num:[0,2,4],food3:"ふといながねぎ",food3Num:[0,0,2],skill:"マイナス(料理パワーアップS)",fp:20,sec:3100,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.239,foodOtetsudaiCountDay:14.9,skillRate:0.064,skillExpectionDay:3.48,berryEnergy:32,berrySEnergyLvMaxDay:14707,foodEnergyLvMaxDay:12136,rankOfBerry:5,rankOfFood:1,rankOfSkill:9},
+{no:872,name:"ユキハミ",sleepType:"うとうと",specialty:"スキル",berry:"チーゴのみ",food1:"めざましコーヒー",food1Num:[1,2,4],food2:"ひとくちナッツ",food2Num:[0,3,5],food3:"あまいミツ",food3Num:[0,0,5],skill:"げんきオールS",fp:5,sec:5800,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.154,foodOtetsudaiCountDay:5.1,skillRate:0.046,skillExpectionDay:1.68,berryEnergy:32,berrySEnergyLvMaxDay:8739,foodEnergyLvMaxDay:6210,rankOfBerry:1,rankOfFood:1,rankOfSkill:4},
+{no:873,name:"モスノウ",sleepType:"うとうと",specialty:"スキル",berry:"チーゴのみ",food1:"めざましコーヒー",food1Num:[1,2,4],food2:"ひとくちナッツ",food2Num:[0,3,5],food3:"あまいミツ",food3Num:[0,0,5],skill:"げんきオールS",fp:20,sec:3100,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.176,foodOtetsudaiCountDay:10.9,skillRate:0.051,skillExpectionDay:2.83,berryEnergy:32,berrySEnergyLvMaxDay:15925,foodEnergyLvMaxDay:13278,rankOfBerry:6,rankOfFood:1,rankOfSkill:7},
 {no:906,name:"ニャオハ",sleepType:"うとうと",specialty:"食材",berry:"ドリのみ",food1:"ほっこりポテト",food1Num:[2,5,7],food2:"モーモーミルク",food2Num:[0,6,9],food3:"あったかジンジャー",food3Num:[0,0,8],skill:"料理パワーアップS",fp:5,sec:4600,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.208,foodOtetsudaiCountDay:8.7,skillRate:0.023,skillExpectionDay:0.91,berryEnergy:30,berrySEnergyLvMaxDay:9671,foodEnergyLvMaxDay:18303,rankOfBerry:1,rankOfFood:4,rankOfSkill:2},
 {no:907,name:"ニャローテ",sleepType:"うとうと",specialty:"食材",berry:"ドリのみ",food1:"ほっこりポテト",food1Num:[2,5,7],food2:"モーモーミルク",food2Num:[0,6,9],food3:"あったかジンジャー",food3Num:[0,0,8],skill:"料理パワーアップS",fp:12,sec:3500,fullyEvolved:false,skillLv:2,expType:600,foodRate:0.209,foodOtetsudaiCountDay:11.5,skillRate:0.023,skillExpectionDay:1.19,berryEnergy:30,berrySEnergyLvMaxDay:12694,foodEnergyLvMaxDay:24171,rankOfBerry:3,rankOfFood:6,rankOfSkill:3},
 {no:908,name:"マスカーニャ",sleepType:"うとうと",specialty:"食材",berry:"ウイのみ",food1:"ほっこりポテト",food1Num:[2,5,7],food2:"モーモーミルク",food2Num:[0,6,9],food3:"あったかジンジャー",food3Num:[0,0,8],skill:"料理パワーアップS",fp:20,sec:2600,fullyEvolved:true,skillLv:3,expType:600,foodRate:0.19,foodOtetsudaiCountDay:14.1,skillRate:0.022,skillExpectionDay:1.55,berryEnergy:31,berrySEnergyLvMaxDay:18081,foodEnergyLvMaxDay:29580,rankOfBerry:7,rankOfFood:9,rankOfSkill:4},
@@ -255,6 +258,31 @@ const POKE_DATA_RAW = [
 {no:974,name:"アルクジラ",sleepType:"ぐっすり",specialty:"食材",berry:"チーゴのみ",food1:"ほっこりポテト",food1Num:[2,5,7],food2:"マメミート",food2Num:[0,5,9],food3:"ずっしりカボチャ",food3Num:[0,0,4],skill:"げんきチャージS",fp:5,sec:5100,fullyEvolved:false,skillLv:1,expType:600,foodRate:0.223,foodOtetsudaiCountDay:8.4,skillRate:0.042,skillExpectionDay:1.38,berryEnergy:32,berrySEnergyLvMaxDay:9128,foodEnergyLvMaxDay:17699,rankOfBerry:1,rankOfFood:3,rankOfSkill:3},
 {no:975,name:"ハルクジラ",sleepType:"ぐっすり",specialty:"食材",berry:"チーゴのみ",food1:"ほっこりポテト",food1Num:[2,5,7],food2:"マメミート",food2Num:[0,5,9],food3:"ずっしりカボチャ",food3Num:[0,0,4],skill:"げんきチャージS",fp:20,sec:2800,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.209,foodOtetsudaiCountDay:14.4,skillRate:0.042,skillExpectionDay:2.52,berryEnergy:32,berrySEnergyLvMaxDay:16925,foodEnergyLvMaxDay:30214,rankOfBerry:6,rankOfFood:9,rankOfSkill:6},
 {no:980,name:"ドオー",sleepType:"うとうと",specialty:"食材",berry:"カゴのみ",food1:"リラックスカカオ",food1Num:[2,5,7],food2:"めざましコーヒー",food2Num:[0,4,7],food3:"ほっこりポテト",food3Num:[0,0,9],skill:"げんきチャージS",fp:12,sec:3500,fullyEvolved:true,skillLv:2,expType:600,foodRate:0.208,foodOtetsudaiCountDay:11.5,skillRate:0.055,skillExpectionDay:2.62,berryEnergy:32,berrySEnergyLvMaxDay:13557,foodEnergyLvMaxDay:30471,rankOfBerry:4,rankOfFood:9,rankOfSkill:6},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

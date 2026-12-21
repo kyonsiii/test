@@ -60,7 +60,7 @@ const SKILL_FUNC_ENEGRY_HEAL = (table, poke, expectionDay, skillLv, option1) => 
         const value = SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);                    
         const valueMax = SKILL_ENERGY_HEAL_1 * ownHealMax * (1 + option1);
         const memberValeu = value * 0.225;
-        return ((value < valueMax) ? value : valueMax)+ memberValeu;
+        return ((value < valueMax) ? value : valueMax) + memberValeu;
     }
     return SKILL_ENERGY_HEAL_1 * table[index] * expectionDay * (1 + option1);
 }
