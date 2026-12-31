@@ -1,5 +1,6 @@
 class Pokedex{
-    static pokeMaxLv = 70;
+    static pokeMaxLv = 100;
+    static pokeTargetLv =  70;  //とりあえず目指すレベル
     static recipeMaxLv = 70;
     static fieldBonus  = 0.95;
     static genkiAdjValue = 0.52;    //げんき60～79相当

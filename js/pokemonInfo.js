@@ -44,7 +44,6 @@ const sub_num_ult           = 0b10010;
 class PokemonInfo{
     constructor(pokedex, src = undefined, initOtetsudaiInfo = false){
         this.pokedex = pokedex;
-        this.maxLv = Pokedex.pokeMaxLv;
         this.otherFoodPower = Pokedex.otherFoodPower;
         if (src != undefined){
             this.src = src;
@@ -156,7 +155,8 @@ class PokemonInfo{
             j.rawResult = rawData;
         };
 
-        this.Lv60 = structuredClone(this.LvRaw);
+        this.LvTarget = structuredClone(this.LvRaw);
+        this.LvTarget.skillLv = this.pokedex.skillList[poke.skill].getMaxLv();
         this.LvMax = structuredClone(this.LvRaw);
         this.LvMax.skillLv = this.pokedex.skillList[poke.skill].getMaxLv();
         this.LvRawNoBonus = structuredClone(this.LvRaw);
@@ -165,8 +165,8 @@ class PokemonInfo{
         this.LvRawNoBonus.subSkillList = this.getSubSkillListByNum(0, 0, 0, 0, 0);
 
         setInfo(this.LvRaw, this.LvRaw.lv);
-        setInfo(this.Lv60, 60);
-        setInfo(this.LvMax, this.maxLv);
+        setInfo(this.LvTarget, Pokedex.pokeTargetLv);
+        setInfo(this.LvMax, Pokedex.pokeMaxLv);
         setInfo(this.LvRawNoBonus, this.LvRawNoBonus.lv);
 
         let berryDiff = this.LvRaw.rawResult.berryPowerDay / this.LvRawNoBonus.rawResult.berryPowerDayBerryS  - 1;
