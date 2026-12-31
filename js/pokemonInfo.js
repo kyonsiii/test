@@ -111,7 +111,7 @@ class PokemonInfo{
     //jsonに情報付与
     initializeOtetsudaiInfo(){
         const poke = this.pokemon;
-        const setInfo = (j, initLv, withoutNoBonus = true) => {
+        const setInfo = (j, initLv, coef = 1) => {
             
             const rawData = {}
             const poke = this.pokemon;
@@ -121,9 +121,9 @@ class PokemonInfo{
                 j.charAdjusts.food = -1;
             }
 
+            //berryPowerにはどうやらFieldBonusが含まれているようだがわかりにくいのでそのうち何とかしなければ
             this.berry = poke.berry;
-            rawData.berryPower  = this.pokedex.getBerryPowerOf(this.berry, j.lv);
-            
+            rawData.berryPower  = this.pokedex.getBerryPowerOf(this.berry, j.lv);            
             const berryPower = rawData.berryPower;
 
             rawData.otetsudaiCountDay       = poke.getOtetsudaiCountDay(j.lv, j.charAdjusts.speed, j.subAdjusts.speed);
@@ -133,25 +133,23 @@ class PokemonInfo{
             rawData.skillRateWithGuaranteed = poke.getGuaranteedSkillRateWithOtetsudaiCount(rawData.otetsudaiCountDay, j.charAdjusts.skill, j.subAdjusts.skill);
             rawData.skillPopDay             = rawData.otetsudaiCountDay * rawData.skillRateWithGuaranteed;
            
+            //berryにはレベル上昇分のエナジーが反映されてるので補正しない            
             rawData.berryPowerDay               = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountBerryDay);
             rawData.berryPowerDayBerryS         = Math.round(berryPower * poke.getBerryNum(true) * rawData.otetsudaiCountBerryDay);
             rawData.berryPowerDayNoBerryS       = Math.round(berryPower * poke.getBerryNum(false) * rawData.otetsudaiCountBerryDay); 
-            rawData.berryPowerDayNoPicking      = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountDay);            
-            rawData.totalFoodPowerKari   = this.pokemon.createFoodCombination(j).foods.reduce((accum, f) => (f.expection * this.pokedex.getFoodPowerKariFromName(f.name)) + accum, 0);
+            rawData.berryPowerDayNoPicking      = Math.round(berryPower * poke.getBerryNum(j.subBerryS) * rawData.otetsudaiCountDay);      
+            
+            //食材には将来のレシピレベル上限解放や更なる効率的な新レシピなどが想定されるので、補正を入れる
+            rawData.totalFoodPowerKari          = coef * (this.pokemon.createFoodCombination(j).foods.reduce((accum, f) =>
+                                                                  (f.expection * this.pokedex.getFoodPowerKariFromName(f.name)) + accum, 0));
 
-            const skill = this.pokedex.skillList[this.pokemon.skill];            
-            rawData.totalSkillPowerKari  = skill.energyGainFunc(this.pokemon, rawData.skillPopDay, j.skillLv, Pokedex.fieldBonus)
-                                         + skill.berryGainFunc(poke, rawData.skillPopDay, j.skillLv, [this.pokedex.getBerryPowerOf(this.berry, j.lv, true), Pokedex.fieldBonus]);
-            rawData.oteboEnergy    = (j.subOteBonus ? (Pokedex.oteBonusEnergy * (1 + Pokedex.fieldBonus)) : 0);
+            const skill = this.pokedex.skillList[this.pokemon.skill];
+
+            //スキルには将来のレベル上限撤廃などが想定されるので、補正を入れる    
+            rawData.totalSkillPowerKari  = coef * (skill.energyGainFunc(this.pokemon, rawData.skillPopDay, j.skillLv, Pokedex.fieldBonus)
+                                         + skill.berryGainFunc(poke, rawData.skillPopDay, j.skillLv, [this.pokedex.getBerryPowerOf(this.berry, j.lv, true), Pokedex.fieldBonus]));
+            rawData.oteboEnergy    = (j.subOteBonus ? (coef * Pokedex.oteBonusEnergy * (1 + Pokedex.fieldBonus)) : 0);
             rawData.totalPowerKari = Math.round(rawData.berryPowerDay + rawData.totalFoodPowerKari + rawData.totalSkillPowerKari + rawData.oteboEnergy);
-
-
-            //おてボ寄与分の計算意味不明なので適当 とりあえず合計パワーから5.2%分を引いておく
-            
-
-            
-
-
             j.rawResult = rawData;
         };
 
@@ -164,9 +162,10 @@ class PokemonInfo{
         this.LvRawNoBonus.char = this.getCharacteristic(0, 0);       
         this.LvRawNoBonus.subSkillList = this.getSubSkillListByNum(0, 0, 0, 0, 0);
 
+        const lvMaxCoef = 1.5; //きのみエナジーを参考にすると約2～2.2倍程度上がりそうだが、ちょっと怖いので1.5倍にしておく
         setInfo(this.LvRaw, this.LvRaw.lv);
-        setInfo(this.LvTarget, Pokedex.pokeTargetLv);
-        setInfo(this.LvMax, Pokedex.pokeMaxLv);
+        setInfo(this.LvTarget, Pokedex.pokeTargetLv, 1);
+        setInfo(this.LvMax, Pokedex.pokeMaxLv, lvMaxCoef);
         setInfo(this.LvRawNoBonus, this.LvRawNoBonus.lv);
 
         let berryDiff = this.LvRaw.rawResult.berryPowerDay / this.LvRawNoBonus.rawResult.berryPowerDayBerryS  - 1;

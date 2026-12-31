@@ -6,6 +6,7 @@ const SKILL_ENERGY_COOK_EXPAND_1 = 120; //鍋拡張1個あたりFB抜き (適当
 const SKILL_ENERGY_HEAL_1        = 120; //適当
 const SKILL_ENERGY_OTHER_BERRY_1 = 154; //キーのみ（平均的）のLv70
 const SKILL_ENERGY_SUPPORT_1     = 587; //FB抜きで日給30万(ジュペッタ(きのみS スピM 好物: 68,300)を4体で273,200、もう1体を20,000、おてつだい回数計500回の時で想定
+//const SKILL_ENERGY_ADJUST        = 1;   //Lv70の時の日給を前提にしているが、雑にLv100の時の数値にしたいときに使う
 
 //未実装: カバー(スキル再抽選)
 const SKILL_FUNC_ENEGRY_GET = (table, poke, expectionDay, skillLv, option1) => {
