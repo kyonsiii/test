@@ -40,12 +40,13 @@ class PokeSearch{
         op1.textContent = op1.value;
         listEl.appendChild(op1)
 
-        for (let i = 0; i < this.pokedex.skillList.length; i++){
+        const skillListAsc = Object.keys(this.pokedex.skillList).sort((a, b) => (a > b) ? 1 : -1);
+        skillListAsc.forEach(key => {
             let op = document.createElement("option");
-            op.value = this.pokedex.skillList[i];
+            op.value = key;
             op.textContent = op.value;
             listEl.appendChild(op);
-        }
+        });
     }
     
     
