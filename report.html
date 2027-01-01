@@ -279,7 +279,7 @@
 
                 </tbody>
             </table>
-            <div style="font-size: 0.4em;">※食材・スキルのLv100エナジーは将来の新レシピやスキルLv上限開放を考慮し1.5(ベタ打ち)倍の補正を入れています。</div>
+            <div style="font-size: 0.4em;">※食材・スキルのエナジーは将来の新レシピやスキルLv上限開放を考慮しLv80で1.15倍、Lv100で1.5倍の補正を入れています。(ベタ打ち)</div>
             <br>
             
             <div onclick="toggleShowHideTable(this, 'mypoke_quick_check_curry');"><strong>カレー・シチュー▼</strong></div>
@@ -817,11 +817,12 @@
 
                 const j = info.LvRaw;
                 const result = j.rawResult;
-                const slvMark = ["①"];
                 const label_lvTarget = "(Lv" + Pokedex.pokeTargetLv + ")";
+                const label_lvTarget2 = "(Lv" + Pokedex.pokeTarget2Lv + ")";
                 const label_lvMax = "(Lv" + Pokedex.pokeMaxLv + ")";
 
                 tbodyList.forEach(tbody => {
+                    
                     const tr = document.createElement("tr");
                     const pow = Math.round(result.totalPowerKari);
                     tr.classList.add(PokemonInfo.getColorClassNameFromNum(j.backgroundColor));
@@ -832,22 +833,26 @@
 
                     const berryCell = tr.insertCell();
                     berryCell.innerHTML = `<strong>${result.berryPowerDay.toFixed(0)}</strong>${info.berryPowerDayDiff}`
-                                        + ((j.lv <  Pokedex.pokeTargetLv) ? `<br>→<strong>${info.LvTarget.rawResult.berryPowerDay}</strong>${label_lvTarget}` : "")
+                                        + ((j.lv <  Pokedex.pokeTargetLv)  ? `<br>→<strong>${info.LvTarget.rawResult.berryPowerDay}</strong>${label_lvTarget}` : "")
+                                        + ((j.lv <  Pokedex.pokeTarget2Lv) ? `<br>→<strong>${info.LvTarget2.rawResult.berryPowerDay}</strong>${label_lvTarget2}` : "")
                                         + ((j.lv <  Pokedex.pokeMaxLv) ? `<br>→<strong>${info.LvMax.rawResult.berryPowerDay}</strong>${label_lvMax}` : "")
                                         
                     const foodCell = tr.insertCell();
                     foodCell.innerHTML = `<strong>${result.totalFoodPowerKari.toFixed(0)}</strong>${info.foodPowerDayDiff}`
-                                       + ((j.lv < Pokedex.pokeTargetLv) ? `<br>→<strong>${info.LvTarget.rawResult.totalFoodPowerKari.toFixed(0)}</strong>${label_lvTarget}` : "")
+                                       + ((j.lv < Pokedex.pokeTargetLv)  ? `<br>→<strong>${info.LvTarget.rawResult.totalFoodPowerKari.toFixed(0)}</strong>${label_lvTarget}` : "")
+                                       + ((j.lv < Pokedex.pokeTarget2Lv) ? `<br>→<strong>${info.LvTarget2.rawResult.totalFoodPowerKari.toFixed(0)}</strong>${label_lvTarget2}` : "")
                                        + ((j.lv < Pokedex.pokeMaxLv) ? `<br>→<strong>${info.LvMax.rawResult.totalFoodPowerKari.toFixed(0)}</strong>${label_lvMax}` : "");
 
                     const skillCell = tr.insertCell();
-                    skillCell.innerHTML = `<strong>${result.totalSkillPowerKari.toFixed(0)}</strong>(${result.skillPopDay.toFixed(2)}回)` + info.skillPopDayDiff
-                                         + ((j.lv < Pokedex.pokeTargetLv) ? `<br>→<strong>${info.LvTarget.rawResult.totalSkillPowerKari.toFixed(0)}</strong>(${info.LvTarget.rawResult.skillPopDay.toFixed(2)}回)${label_lvTarget}` : "")
-                                         + ((j.lv < Pokedex.pokeMaxLv) ? `<br>→<strong>${info.LvMax.rawResult.totalSkillPowerKari.toFixed(0)}</strong>(${info.LvMax.rawResult.skillPopDay.toFixed(2)}回${label_lvMax}` : "");
+                    skillCell.innerHTML = `<strong>${result.totalSkillPowerKari.toFixed(0)}</strong>(${result.skillPopDay.toFixed(1)}回)` + info.skillPopDayDiff
+                                         + ((j.lv < Pokedex.pokeTargetLv)  ? `<br>→<strong>${info.LvTarget.rawResult.totalSkillPowerKari.toFixed(0)}</strong>(${info.LvTarget.rawResult.skillPopDay.toFixed(1)}回)` : "")
+                                         + ((j.lv < Pokedex.pokeTarget2Lv) ? `<br>→<strong>${info.LvTarget2.rawResult.totalSkillPowerKari.toFixed(0)}</strong>(${info.LvTarget2.rawResult.skillPopDay.toFixed(1)}回)` : "")
+                                         + ((j.lv < Pokedex.pokeMaxLv) ? `<br>→<strong>${info.LvMax.rawResult.totalSkillPowerKari.toFixed(0)}</strong>(${info.LvMax.rawResult.skillPopDay.toFixed(1)}回` : "");
 
                     const totalCell = tr.insertCell();
                     const total =  `${(result.oteboEnergy != 0 ? "*" : "")}<strong>${result.totalPowerKari}</strong>`
-                                 + ((j.lv < Pokedex.pokeTargetLv) ? `<br>→${(info.LvTarget.rawResult.oteboEnergy != 0 ? "*" : "")}<strong>${info.LvTarget.rawResult.totalPowerKari}</strong>${label_lvTarget}` : "")
+                                 + ((j.lv < Pokedex.pokeTargetLv)  ? `<br>→${(info.LvTarget.rawResult.oteboEnergy != 0 ? "*" : "")}<strong>${info.LvTarget.rawResult.totalPowerKari}</strong>${label_lvTarget}` : "")
+                                 + ((j.lv < Pokedex.pokeTarget2Lv) ? `<br>→${(info.LvTarget2.rawResult.oteboEnergy != 0 ? "*" : "")}<strong>${info.LvTarget2.rawResult.totalPowerKari}</strong>${label_lvTarget2}` : "")
                                  + ((j.lv < Pokedex.pokeMaxLv) ? `<br>→${(info.LvMax.rawResult.oteboEnergy != 0 ? "*" : "")}<strong>${info.LvMax.rawResult.totalPowerKari}</strong>${label_lvMax}` : "");
 ;
                     //console.log(j);

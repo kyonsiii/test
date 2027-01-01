@@ -155,16 +155,22 @@ class PokemonInfo{
 
         this.LvTarget = structuredClone(this.LvRaw);
         this.LvTarget.skillLv = this.pokedex.skillList[poke.skill].getMaxLv();
+
+        this.LvTarget2 = structuredClone(this.LvRaw); 
+        this.LvTarget2.skillLv = this.pokedex.skillList[poke.skill].getMaxLv();
+
         this.LvMax = structuredClone(this.LvRaw);
         this.LvMax.skillLv = this.pokedex.skillList[poke.skill].getMaxLv();
-        this.LvRawNoBonus = structuredClone(this.LvRaw);
 
+        this.LvRawNoBonus = structuredClone(this.LvRaw);
         this.LvRawNoBonus.char = this.getCharacteristic(0, 0);       
         this.LvRawNoBonus.subSkillList = this.getSubSkillListByNum(0, 0, 0, 0, 0);
 
+        const lv80Coef = 1.15
         const lvMaxCoef = 1.5; //きのみエナジーを参考にすると約2～2.2倍程度上がりそうだが、ちょっと怖いので1.5倍にしておく
         setInfo(this.LvRaw, this.LvRaw.lv);
         setInfo(this.LvTarget, Pokedex.pokeTargetLv, 1);
+        setInfo(this.LvTarget2, Pokedex.pokeTarget2Lv, lv80Coef);
         setInfo(this.LvMax, Pokedex.pokeMaxLv, lvMaxCoef);
         setInfo(this.LvRawNoBonus, this.LvRawNoBonus.lv);
 
@@ -184,7 +190,6 @@ class PokemonInfo{
                                 : `(-${Math.round(Math.abs(foodDiff * 100)).toFixed(0)}%)`;
 
     }
-
 
     setSubSkillsEnabled(json, lv = -1){
         const j = json ?? this.LvRaw;
