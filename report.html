@@ -6,16 +6,16 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!--バージョン置換用:\?v\d+(?=")-->
-        <link href="style.css?v202701011558" rel="stylesheet"/>
-        <script src="js/main.js?v202701011558"></script>
-        <script src="js/pokeReport.js?v202701011558"></script>
-        <script src="js/pokedex_data_poke.js?v202701011558"></script>
-        <script src="js/pokedex_data_poke_field.js?v202701011558"></script>
-        <script src="js/pokedex_data_skill.js?v202701011558"></script>
-        <script src="js/pokedex_data_etc.js?v202701011558"></script>
-        <script src="js/pokedex2.js?v202701011558"></script>
-        <script src="js/pokemonInfo.js?v202701011558"></script>
-        <script src="js/recipedb.js?v202701011558"></script>
+        <link href="style.css?v202701011607" rel="stylesheet"/>
+        <script src="js/main.js?v202701011607"></script>
+        <script src="js/pokeReport.js?v202701011607"></script>
+        <script src="js/pokedex_data_poke.js?v202701011607"></script>
+        <script src="js/pokedex_data_poke_field.js?v202701011607"></script>
+        <script src="js/pokedex_data_skill.js?v202701011607"></script>
+        <script src="js/pokedex_data_etc.js?v202701011607"></script>
+        <script src="js/pokedex2.js?v202701011607"></script>
+        <script src="js/pokemonInfo.js?v202701011607"></script>
+        <script src="js/recipedb.js?v202701011607"></script>
 
         <title>レポート(仮) v202608101510</title>
 
@@ -236,10 +236,10 @@
             <table id="mypoke_quick_check" class="mypoke_quick_check_table" style="display: none;">
                 <thead>
                     <tr>
-                        <th style="width: 13em; word-break: break-all">Myポケモン</th>
+                        <th style="width: 8em;">Myポケモン</th>
                         <th style="width: 9em;">きのみパワー</th>
                         <th style="width: 9em;">食材</th>
-                        <th style="width: 12em;">スキル</th>
+                        <th style="width: auto;">スキル</th>
                         <th style="width: 9em;">合計</th>                         
                     </tr>
                 </thead>
@@ -252,10 +252,10 @@
             <table id="mypoke_quick_check_skill" class="mypoke_quick_check_table" style="display: none;">
                 <thead>
                     <tr>
-                        <th style="width: 13em; word-break: break-all">Myポケモン</th>
+                        <th style="width: 8em;">Myポケモン</th>
                         <th style="width: 9em;">きのみパワー</th>
                         <th style="width: 9em;">食材</th>
-                        <th style="width: 12em;">スキル</th>
+                        <th style="width: auto;">スキル</th>
                         <th style="width: 9em;">合計</th>                           
                     </tr>
                 </thead>
@@ -268,10 +268,10 @@
             <table id="mypoke_quick_check_food" class="mypoke_quick_check_table" style="display: none;">
                 <thead>
                     <tr>
-                        <th style="width: 13em; word-break: break-all;">Myポケモン</th>
+                        <th style="width: 8em;">Myポケモン</th>
                         <th style="width: 9em;">きのみパワー</th>
                         <th style="width: 9em;">食材</th>
-                        <th style="width: 12em;">スキル</th>
+                        <th style="width: auto;">スキル</th>
                         <th style="width: 9em;">合計</th>                           
                     </tr>
                 </thead>
@@ -829,7 +829,9 @@
 
                     tr.setAttribute("value", pow);
                     const nameCell = tr.insertCell();
-                    nameCell.innerHTML = j.name + "Lv" + j.lv + "<br>" + String.fromCodePoint('①'.codePointAt(0) + j.skillLv - 1) + " " + j.foodCode + " " + PokemonInfo.createIdentifierOf(j);
+                    nameCell.innerHTML = j.name + "<br>" 
+                                       + `Lv${j.lv} ${String.fromCodePoint('①'.codePointAt(0) + j.skillLv - 1)}<br>`
+                                       + j.foodCode + " " + PokemonInfo.createIdentifierOf(j);
 
                     const berryCell = tr.insertCell();
                     berryCell.innerHTML = `<strong>${result.berryPowerDay.toFixed(0)}</strong>${info.berryPowerDayDiff}`

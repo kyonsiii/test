@@ -275,7 +275,7 @@ table thead tr th {
 }
 
 #mypoke_quick_check td:first-child{
-    white-space: nowrap;
+    /*white-space: nowrap;*/
     overflow: hidden;
     text-overflow: ellipsis;
 }
